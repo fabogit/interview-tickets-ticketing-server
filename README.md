@@ -1,4 +1,4 @@
-# interview-tickets-ticketing-server
+# tickets-ticketing-server
 
 > An Express REST API service providing role-based issue ticket tracking, nested message communications, Mongoose ODM persistence, and Joi payload validation.
 
@@ -8,17 +8,17 @@
 
 ## 📌 Architecture & Overview
 
-`JobInterview_tickets-server` was engineered as a full-featured ticketing backend assessment service. Despite the initial repository metadata indexing it under relational database paradigms, the implementation is built upon MongoDB and Mongoose ODM. It exposes role-based ticket management, allowing regular users to create tickets and post communication messages while restricting status transitions and ticket deletions to administrator roles.
+`tickets-ticketing-server` was engineered as a full-featured ticketing backend assessment service. Despite the initial repository metadata indexing it under relational database paradigms, the implementation is built upon MongoDB and Mongoose ODM. It exposes role-based ticket management, allowing regular users to create tickets and post communication messages while restricting status transitions and ticket deletions to administrator roles.
 
-The server operates alongside its companion frontend SPA, [`interview-tickets-ticketing-client`](https://github.com/fabogit/interview-tickets-ticketing-client).
+The server operates alongside its companion frontend SPA, [`tickets-ticketing-client`](https://github.com/fabogit/interview-tickets-ticketing-client).
 
 ```
                                   +-----------------------------------------------+
-                                  |         JobInterview_tickets-server           |
+                                  |           tickets-ticketing-server            |
                                   |                 (Port: 3000)                  |
                                   |                                               |
 [ Angular Client ]                |  +--------------------+                       |
-(JobInterview_tickets-client)     |  | Helmet & Morgan    |                       |
+(tickets-ticketing-client)        |  | Helmet & Morgan    |                       |
         |                         |  +---------+----------+                       |
         | HTTP (Bearer JWT)       |            |                                  |
         v                         |  +---------v----------+                       |
@@ -50,7 +50,7 @@ The server operates alongside its companion frontend SPA, [`interview-tickets-ti
   * **Role-Based Access Control (RBAC):** Distinct permission hierarchies embedded within signed JWT payloads (`isAdmin: true/false`), restricting mutation endpoints (`PUT`, `DELETE`).
   * **Embedded Document Messaging:** Storing audit communications and user replies directly within an embedded array (`comunications`) on the parent `Ticket` document.
   * **Centralized Schema Validation:** Request payload and parameter verification enforced through declarative Joi schemas (`joi.object().keys(...)`).
-  * **Paired Client-Server Integration:** Designed specifically to interface with [`interview-tickets-ticketing-client`](https://github.com/fabogit/interview-tickets-ticketing-client).
+  * **Paired Client-Server Integration:** Designed specifically to interface with [`tickets-ticketing-client`](https://github.com/fabogit/interview-tickets-ticketing-client).
 
 ---
 
